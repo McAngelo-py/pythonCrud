@@ -1,27 +1,43 @@
 # User Management (Flask + XAMPP MySQL)
 
-A simple CRUD web app built with Flask that uses MySQL from XAMPP. It includes registration, login, an admin dashboard with separate Admins/Users tables, and partial-edit support.
+Beginner-friendly setup using XAMPP and system Python (no virtualenv). The app provides registration, login, an admin dashboard with separate Admins/Users tables, and partial edits.
 
-## What You Need
-- XAMPP (MySQL; Apache optional for phpMyAdmin)
-- Python 3.9+ on Windows
-- PowerShell (comes with Windows)
+## Quick Start (No Virtualenv)
 
-## Set Up in 10 Minutes (Beginner Friendly)
+1) Start XAMPP and create the database
+- Open XAMPP Control Panel → start MySQL (and Apache for phpMyAdmin).
+- Go to `http://localhost/phpmyadmin/`.
+- Create a database named `python_crud`.
 
-### 1) Start XAMPP and create the database
-1. Open the XAMPP Control Panel.
-2. Start `MySQL` (and optionally `Apache` to use phpMyAdmin).
-3. Visit `http://localhost/phpmyadmin/`.
-4. Click Databases → create a new database named `python_crud`.
+2) Install Python packages globally (Windows)
+- Using `py` (recommended):
+```
+py -m pip install Flask mysql-connector-python
+```
+- Or using `python`:
+```
+pip install Flask mysql-connector-python
+```
 
-### 2) (Optional) MySQL settings
+3) Run the app
+- Using `py`:
+```
+py app.py
+```
+- Or using `python`:
+```
+python app.py
+```
+- Open `http://127.0.0.1:5000/` in your browser.
+
+On first run, the app creates the `users` table and seeds a default admin:
+- Username: `admin`
+- Password: `Admin@123`
+
+## Configuration (Optional)
 The app works with XAMPP defaults:
-- Host: `127.0.0.1`  •  Port: `3306`
-- User: `root`       •  Password: (empty)
-- Database: `python_crud`
-
-If you changed any defaults, set environment variables in PowerShell before running:
+- Host `127.0.0.1`, Port `3306`, User `root`, Password empty, DB `python_crud`.
+If you changed these, set environment variables in PowerShell before running:
 ```
 $env:MYSQL_HOST = '127.0.0.1'
 $env:MYSQL_PORT = '3306'
@@ -29,67 +45,31 @@ $env:MYSQL_USER = 'root'
 $env:MYSQL_PASSWORD = ''
 $env:MYSQL_DATABASE = 'python_crud'
 ```
-(You can also edit `MYSQL_CONFIG` directly inside `app.py`.)
-
-### 3) Install Python and run the app (step-by-step)
-1. Open PowerShell.
-2. Go to the project folder:
-   ```
-   cd C:\Users\Admin\Documents\pythonCrud
-   ```
-3. Create a virtual environment (isolates your Python packages):
-   ```
-   python -m venv .venv
-   ```
-4. Activate it:
-   ```
-   .\.venv\Scripts\activate
-   ```
-   You should see `(.venv)` at the start of your prompt.
-5. Install required packages:
-   ```
-   pip install Flask mysql-connector-python
-   ```
-6. Start the app:
-   ```
-   python app.py
-   ```
-7. Open `http://127.0.0.1:5000/` in your browser.
-
-On first run, the app creates the `users` table and seeds a default admin:
-- Username: `admin`
-- Password: `Admin@123`
+(You can also edit `MYSQL_CONFIG` in `app.py`.)
 
 ## Using the App
 - Login: `http://127.0.0.1:5000/login`
 - Register: `http://127.0.0.1:5000/register`
 - After login:
-  - Admins see the Users page with separate **Admins** and **Users** tables.
-  - Admins can add, edit (partial updates), and delete users.
-  - Regular users see their **My Profile** page.
+  - Admins see separate **Admins** and **Users** tables; can add, edit (partial updates), delete.
+  - Regular users see **My Profile**.
 
 ## UI Notes
-- Login and registration screens use a minimalist, centered card design.
-- Location dropdowns (Province/Municipality/Barangay) use sample data. Keep both sides in sync:
+- Minimalist, centered auth screens.
+- Location dropdowns use sample data; keep both in sync:
   - Client: `static/js/app.js` → `SAMPLE_DATA`
-  - Server: `app.py` → `SAMPLE_DATA`s
+  - Server: `app.py` → `SAMPLE_DATA`
 
 ## Troubleshooting (XAMPP + Windows)
-- Can’t connect to MySQL:
-  - Ensure MySQL is running in XAMPP and the database `python_crud` exists.
-  - Check your port `3306` and the `root` user/password.
-- `pip` not recognized:
-  - Close PowerShell, reopen it, and ensure Python is installed. Try `py -m pip install ...`.
-- `ModuleNotFoundError: mysql.connector`:
-  - Run `pip install mysql-connector-python` inside the activated `.venv`.
-- phpMyAdmin not loading:
-  - Start Apache in XAMPP and visit `http://localhost/phpmyadmin/`.
-- Port 5000 in use:
-  - Edit `app.run(host='127.0.0.1', port=5000, debug=True)` in `app.py` to `5001` and restart.
+- Can’t connect to MySQL: ensure MySQL is running and `python_crud` exists; check port `3306` and `root` user.
+- `pip` not recognized: reopen PowerShell; try `py -m pip install ...`.
+- `ModuleNotFoundError: mysql.connector`: install `mysql-connector-python` as above.
+- phpMyAdmin not loading: start Apache → `http://localhost/phpmyadmin/`.
+- Port 5000 in use: change `app.run(..., port=5000)` to `5001` in `app.py`.
 
-## Notes
-- A `database.db` file may exist but is not used; this app connects to MySQL via XAMPP.
-- Passwords are stored in plain text for simplicity. For production use hashing (e.g., `werkzeug.security`), stronger rules, and HTTPS.
+## Notes & Security
+- A `database.db` file may exist but is not used; this app connects to MySQL.
+- Passwords are plain text for simplicity; for production, hash passwords, enforce stronger rules, use HTTPS.
 
 ## Credits
 Credits to Alyssa May Moldez Balatibat

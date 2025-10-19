@@ -498,6 +498,13 @@ def delete_user(user_id):
     return redirect(url_for('users'))
 
 if __name__ == '__main__':
-    init_db()
-    ensure_default_admin()
-    app.run(host='127.0.0.1', port=5000, debug=True)
+    print('Starting Flask app...')
+    try:
+        init_db()
+        print('Database initialized.')
+        ensure_default_admin()
+        print('Default admin ensured.')
+    except Exception as e:
+        print('Startup error:', e)
+        raise
+    app.run(host='127.0.0.1', port=5000, debug=True, use_reloader=False)
