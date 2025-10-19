@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <div class="toolbar"><h2>{{ title }}</h2></div>
+    <form id="userForm" class="form" action="{{ request.path }}" method="post" data-validate="user" data-mode="{{ 'edit' if is_edit else 'create' }}" data-current-province="{{ form_data.get('province','') if form_data else '' }}" data-current-municipality="{{ form_data.get('municipality','') if form_data else '' }}" data-current-barangay="{{ form_data.get('barangay','') if form_data else '' }}">
+      <div class="grid two">
+        <label>First Name
+          <input type="text" name="first_name" maxlength="30" {% if not is_edit %}required{% endif %} value="{{ form_data.get('first_name','') if form_data else '' }}">
+        </label>
+        <label>Last Name
+          <input type="text" name="last_name" maxlength="30" {% if not is_edit %}required{% endif %} value="{{ form_data.get('last_name','') if form_data else '' }}">
+        </label>
+        <label>Province
+          <select name="province" id="province" {% if not is_edit %}required{% endif %}></select>
+        </label>
+        <label>Municipality
+          <select name="municipality" id="municipality" {% if not is_edit %}required{% endif %}></select>
+        </label>
+        <label>Barangay
+          <select name="barangay" id="barangay" {% if not is_edit %}required{% endif %}></select>
+        </label>
+        <label>Username
+          <input type="text" name="username" maxlength="20" {% if not is_edit %}required{% endif %} value="{{ form_data.get('username','') if form_data else '' }}">
+        </label>
+        <label>Password
+          <input type="password" id="password" name="password" maxlength="15" {% if not is_edit %}required{% endif %} value="">
+        </label>
+        <label class="inline">
+          <input type="checkbox" id="togglePassword"> View Password
+        </label>
+        {% if session.get('role') == 'admin' %}
+        <label>Role
+          <select name="role" id="role">
+            <option value="user" {% if form_data and form_data.get('role') == 'user' %}selected{% endif %}>User</option>
+            <option value="admin" {% if form_data and form_data.get('role') == 'admin' %}selected{% endif %}>Admin</option>
+          </select>
+        </label>
+        {% endif %}
+      </div>
+      <button type="submit" class="btn">{{ submit_label }}</button>
+    </form>
+  </div>
+{% endblock %}

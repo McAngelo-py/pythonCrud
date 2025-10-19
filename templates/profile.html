@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card">
+    <div class="toolbar"><h2>My Profile</h2></div>
+    <div class="grid two">
+      <div>
+        <label>First Name</label>
+        <div class="readonly">{{ user.first_name }}</div>
+      </div>
+      <div>
+        <label>Last Name</label>
+        <div class="readonly">{{ user.last_name }}</div>
+      </div>
+      <div>
+        <label>Province</label>
+        <div class="readonly">{{ user.province }}</div>
+      </div>
+      <div>
+        <label>Municipality</label>
+        <div class="readonly">{{ user.municipality }}</div>
+      </div>
+      <div>
+        <label>Barangay</label>
+        <div class="readonly">{{ user.barangay }}</div>
+      </div>
+      <div>
+        <label>Username</label>
+        <div class="readonly">{{ user.username }}</div>
+      </div>
+      <div>
+        <label>Role</label>
+        <div class="readonly"><span class="role-tag {{ 'admin' if user.role == 'admin' else 'user' }}">{{ user.role }}</span></div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

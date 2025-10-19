@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="auth-wrapper">
+    <div class="card auth-card">
+      <div class="auth-head">
+        <h2 class="auth-title">Create account</h2>
+        <p class="auth-subtitle">It’s quick and easy</p>
+      </div>
+      <form id="registerForm" class="form" action="{{ url_for('register') }}" method="post" data-validate="user" data-current-province="{{ form_data.get('province','') if form_data else '' }}" data-current-municipality="{{ form_data.get('municipality','') if form_data else '' }}" data-current-barangay="{{ form_data.get('barangay','') if form_data else '' }}">
+        <div class="grid two">
+          <label>First Name
+            <input type="text" name="first_name" maxlength="30" required placeholder="First name" value="{{ form_data.get('first_name','') if form_data else '' }}">
+          </label>
+          <label>Last Name
+            <input type="text" name="last_name" maxlength="30" required placeholder="Last name" value="{{ form_data.get('last_name','') if form_data else '' }}">
+          </label>
+          <label>Province
+            <select name="province" id="province" required></select>
+          </label>
+          <label>Municipality
+            <select name="municipality" id="municipality" required></select>
+          </label>
+          <label>Barangay
+            <select name="barangay" id="barangay" required></select>
+          </label>
+          <label>Username
+            <input type="text" name="username" maxlength="20" required placeholder="Username" value="{{ form_data.get('username','') if form_data else '' }}">
+          </label>
+          <label>Password
+            <input type="password" id="password" name="password" maxlength="15" required placeholder="Create a password" value="">
+          </label>
+          <div class="inline align-right">
+            <input type="checkbox" id="togglePassword"> <span class="text-muted">Show password</span>
+          </div>
+        </div>
+        <button type="submit" class="btn full">Register</button>
+      </form>
+      <p class="muted-link">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+  </div>
+{% endblock %}
